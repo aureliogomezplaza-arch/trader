@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Tr@der</title>
+<meta name="description" content="Tr@der: bolsas, noticias y piloto ficticio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="trader-icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="trader-icon-180.svg">
+<meta name="theme-color" content="#050914">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#050914;color:#eaf4ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 50% -10%,#123a6b 0,#050914 60%)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(5,9,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1d3a5f}
+header img{width:44px;height:44px;border-radius:12px;background:#fff}
+h1{font-size:22px;margin:0;letter-spacing:.2px}.ver{font-size:12px;color:#8fc7ff}
+.sp{flex:1}.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid #2a4d7a;background:#0b1c33;color:#cfeaff;font-size:20px;cursor:pointer}
+.iconbtn:active{transform:scale(.96)}.checking{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+nav{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1;min-width:62px;border:1px solid #23466e;background:#0a1a30;color:#bcd9f7;border-radius:14px;padding:8px 2px;font-size:12px;cursor:pointer}
+nav button .sym{display:block;font-size:20px;line-height:1.15}
+nav button[aria-selected="true"]{background:#0e4d8f;color:#fff;border-color:#39a7ff;box-shadow:0 0 14px rgba(57,167,255,.45)}
+main{padding:12px 14px 90px;max-width:760px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+.card{border:1px solid #1d3a5f;background:rgba(10,26,48,.85);border-radius:18px;padding:18px;margin:10px 0}
+.empty{text-align:center;color:#9db9d6;padding:26px 10px}.empty .big{font-size:40px;display:block;margin-bottom:8px}
+.note{font-size:13px;color:#8fb3d9;line-height:1.5}
+details{border:1px solid #1d3a5f;background:rgba(10,26,48,.85);border-radius:16px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"▸";color:#39a7ff}
+details[open] summary::after{content:"▾"}details .body{padding:0 16px 16px;color:#c4dcf5;line-height:1.55;font-size:14px}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #23466e;background:#0a1a30;color:#eaf4ff;font-size:15px}
+.overlay{position:fixed;inset:0;background:rgba(2,6,14,.72);display:none;z-index:20}
+.overlay.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#08172c;border-top:1px solid #2a4d7a;border-radius:22px 22px 0 0;padding:14px 16px 30px}
+.sheet .top{position:sticky;top:-14px;display:flex;align-items:center;gap:10px;background:#08172c;padding:12px 0 8px;z-index:2}
+.sheet .top img{width:36px;height:36px;border-radius:10px;background:#fff}
+.x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #2a4d7a;background:#0b1c33;color:#fff;font-size:18px;cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0e4d8f;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:30;max-width:92vw;text-align:center}
+footer{position:fixed;left:0;right:0;bottom:0;padding:8px;text-align:center;font-size:11px;color:#6f8fb3;background:rgba(5,9,20,.9)}
+</style></head><body>
+<header>
+<img src="trader-icon-192.svg" alt="Tr@der">
+<div><h1>Tr@der</h1><span class="ver">v<span id="ver">1.0</span> · visual</span></div>
+<div class="sp"></div>
+<button class="iconbtn" id="refresh" aria-label="Actualizar" title="Actualizar">↻</button>
+<button class="iconbtn" id="helpBtn" aria-label="Ayuda" title="Ayuda">?</button>
+</header>
+<nav role="tablist" aria-label="Secciones">
+<button role="tab" aria-selected="true" data-p="bolsas"><span class="sym">↗</span>Bolsas</button>
+<button role="tab" aria-selected="false" data-p="noticias"><span class="sym">▤</span>Noticias</button>
+<button role="tab" aria-selected="false" data-p="piloto"><span class="sym">◎</span>Piloto</button>
+<button role="tab" aria-selected="false" data-p="reglas"><span class="sym">⚖</span>Reglas</button>
+<button role="tab" aria-selected="false" data-p="efectivo"><span class="sym">€</span>Efectivo</button>
+</nav>
+<main>
+<section class="panel on" id="p-bolsas"><div class="card empty"><span class="big">↗</span>Sin cierres cargados en esta vista visual.<p class="note">Bolsas vive en Tr@der, no en @genda. Aquí van los últimos cierres fechados con su contexto: un cierre no es tiempo real y nunca se presenta como tal.</p></div></section>
+<section class="panel" id="p-noticias"><div class="card empty"><span class="big">▤</span>Sin noticias cargadas.<p class="note">Noticias y Bolsas son vistas distintas: la noticia explica, el cierre fecha. No se mezclan.</p></div></section>
+<section class="panel" id="p-piloto"><div class="card empty"><span class="big">◎</span>Piloto ficticio, sin datos cargados.<p class="note">Sin integración de bróker y sin órdenes reales. Cualquier orden real la ejecutas tú personalmente, fuera de aquí.</p></div></section>
+<section class="panel" id="p-reglas"><div class="card empty"><span class="big">⚖</span>Sin reglas cargadas.<p class="note">El piloto compara reglas contra comprar y mantener y contra quedarse en efectivo, con datos ficticios.</p></div></section>
+<section class="panel" id="p-efectivo"><div class="card empty"><span class="big">€</span>Sin efectivo cargado.<p class="note">El efectivo es una de las tres patas de la comparación. Patrimonio y €conomi@ van separados de Tr@der.</p></div></section>
+
+<details><summary>◎ El piloto, en claro</summary><div class="body">
+<p>Es un piloto ficticio: sirve para comparar reglas sin dinero real en juego.</p>
+<p>Tres patas, siempre las mismas: la regla que se prueba, comprar y mantener, y el efectivo. Si una pata falta, la comparación no vale.</p>
+<p class="note">Orientación y comparación no son una orden de compra ni de venta.</p></div></details>
+
+<details><summary>↗ Cierres, no tiempo real</summary><div class="body">
+<p>Cada cierre lleva su fecha. Un cierre de ayer no se disfraza de precio de ahora.</p>
+<p>El contexto va en lenguaje comprensible: qué pasó y por qué importa, sin humo.</p></div></details>
+
+<details><summary>⛨ Límites</summary><div class="body">
+<p>Sin bróker conectado. Sin órdenes reales. Sin extractos ni posiciones en esta vista.</p>
+<p>Un saldo de un informe antiguo no es el saldo actual, y aquí no se pinta ninguno.</p></div></details>
+
+<details><summary>? Preguntas frecuentes</summary><div class="body">
+<input class="search" id="faqSearch" type="search" placeholder="Buscar en la ayuda…" aria-label="Buscar en la ayuda">
+<div id="faqList">
+<p><b>¿Dónde está cada cosa?</b><br>Bolsas, los cierres fechados. Noticias, el contexto. Piloto, la comparación ficticia. Reglas y Efectivo, las otras dos patas.</p>
+<p><b>¿Esto opera de verdad?</b><br>No. Es piloto ficticio, sin bróker y sin órdenes reales. Las órdenes reales las ejecutas tú.</p>
+<p><b>¿Los precios son en tiempo real?</b><br>No. Son últimos cierres fechados, y se dicen como lo que son.</p>
+<p><b>¿Esta vista tiene mis datos?</b><br>No. Es la vuelta visual con el logo nuevo, sin conexión a datos y sin cambiar ninguno.</p>
+<p><b>¿Se actualiza sola?</b><br>Al abrir comprueba su versión y, si hay una nueva publicada, se recarga en ella. El ↻ fuerza la comprobación.</p>
+</div></div></details>
+</main>
+<div class="overlay" id="help"><div class="sheet" role="dialog" aria-label="Ayuda">
+<div class="top"><img src="trader-icon-192.svg" alt=""><b>Ayuda · Tr@der</b><button class="x" id="helpX" aria-label="Cerrar">✕</button></div>
+<p class="note">Símbolos: ↗ Bolsas · ▤ Noticias · ◎ Piloto · ⚖ Reglas · € Efectivo · ↻ actualizar · ? ayuda · ✕ cerrar.</p>
+<p>Todo arranca plegado. Toca una sección arriba y despliega solo lo que necesites.</p>
+<p>En Opera: abre esta dirección y añádela a la pantalla de inicio; debe proponer «Tr@der» con su T azul de cascos.</p>
+<p id="updateStatus" class="note"></p>
+</div></div>
+<div id="toast"></div>
+<footer>Tr@der v<span class="ver2">1.0</span> · vista visual, sin datos conectados</footer>
+<script>
+var VERSION="1.0";
+document.getElementById("ver").textContent=VERSION;
+document.querySelector(".ver2").textContent=VERSION;
+var tabs=document.querySelectorAll("nav button");
+tabs.forEach(function(b){b.addEventListener("click",function(){
+ tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
+ b.setAttribute("aria-selected","true");
+ document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+ document.getElementById("p-"+b.dataset.p).classList.add("on");
+ window.scrollTo({top:0});
+})});
+var help=document.getElementById("help");
+document.getElementById("helpBtn").addEventListener("click",function(){help.classList.add("on")});
+document.getElementById("helpX").addEventListener("click",function(){help.classList.remove("on")});
+help.addEventListener("click",function(ev){if(ev.target===help)help.classList.remove("on")});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")help.classList.remove("on")});
+document.getElementById("faqSearch").addEventListener("input",function(){
+ var q=this.value.toLowerCase();
+ document.querySelectorAll("#faqList p").forEach(function(p){
+  p.style.display=p.textContent.toLowerCase().indexOf(q)>-1?"":"none";});
+});
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";
+ setTimeout(function(){t.style.display="none"},3500);}
+function newer(a,b){var pa=String(a).split("."),pb=String(b).split(".");
+ for(var i=0;i<Math.max(pa.length,pb.length);i++){
+  var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
+  if(x!==y)return x>y;}return false;}
+var checking=false;
+function checkUpdate(force){
+ if(checking)return;checking=true;
+ var btn=document.getElementById("refresh");btn.classList.add("checking");
+ var st=document.getElementById("updateStatus");
+ function done(){checking=false;btn.classList.remove("checking");}
+ if(!/^https?:$/.test(location.protocol)){done();
+  st.textContent="Archivo suelto v"+VERSION+": foto fija, no se actualiza solo.";
+  if(force)toast("Foto fija v"+VERSION);return;}
+ fetch("assets/version.json?t="+Date.now(),{cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("version");return r.json();})
+ .then(function(d){done();
+  if(d&&d.version&&newer(d.version,VERSION)){
+   st.textContent="Nueva versión v"+d.version+": recargando…";
+   var u=new URL(location.href);u.searchParams.set("v",d.version);
+   u.searchParams.set("t",Date.now());location.replace(u.toString());
+  }else{st.textContent="Ya estás en la última versión (v"+VERSION+").";
+   if(force)toast("Ya estás en la última versión v"+VERSION);}})
+ .catch(function(){done();st.textContent="No se pudo comprobar la versión.";
+  if(force)toast("No se pudo comprobar la versión");});
+}
+document.getElementById("refresh").addEventListener("click",function(){checkUpdate(true)});
+checkUpdate(false);
+</script></body></html>
