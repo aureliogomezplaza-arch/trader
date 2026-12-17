@@ -1,147 +1,123 @@
-<!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Tr@der</title>
-<meta name="description" content="Tr@der: bolsas, noticias y piloto ficticio.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="trader-icon-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="trader-icon-180.svg">
-<meta name="theme-color" content="#050914">
-<style>
-*{box-sizing:border-box}html,body{margin:0;background:#050914;color:#eaf4ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:radial-gradient(900px 500px at 50% -10%,#123a6b 0,#050914 60%)}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(5,9,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1d3a5f}
-header img{width:44px;height:44px;border-radius:12px;background:#fff}
-h1{font-size:22px;margin:0;letter-spacing:.2px}.ver{font-size:12px;color:#8fc7ff}
-.sp{flex:1}.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid #2a4d7a;background:#0b1c33;color:#cfeaff;font-size:20px;cursor:pointer}
-.iconbtn:active{transform:scale(.96)}.checking{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-nav{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:1;min-width:62px;border:1px solid #23466e;background:#0a1a30;color:#bcd9f7;border-radius:14px;padding:8px 2px;font-size:12px;cursor:pointer}
-nav button .sym{display:block;font-size:20px;line-height:1.15}
-nav button[aria-selected="true"]{background:#0e4d8f;color:#fff;border-color:#39a7ff;box-shadow:0 0 14px rgba(57,167,255,.45)}
-main{padding:12px 14px 90px;max-width:760px;margin:0 auto}
-.panel{display:none}.panel.on{display:block}
-.card{border:1px solid #1d3a5f;background:rgba(10,26,48,.85);border-radius:18px;padding:18px;margin:10px 0}
-.empty{text-align:center;color:#9db9d6;padding:26px 10px}.empty .big{font-size:40px;display:block;margin-bottom:8px}
-.note{font-size:13px;color:#8fb3d9;line-height:1.5}
-details{border:1px solid #1d3a5f;background:rgba(10,26,48,.85);border-radius:16px;margin:10px 0;overflow:hidden}
-summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary::-webkit-details-marker{display:none}summary::after{content:"▸";color:#39a7ff}
-details[open] summary::after{content:"▾"}details .body{padding:0 16px 16px;color:#c4dcf5;line-height:1.55;font-size:14px}
-.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #23466e;background:#0a1a30;color:#eaf4ff;font-size:15px}
-.overlay{position:fixed;inset:0;background:rgba(2,6,14,.72);display:none;z-index:20}
-.overlay.on{display:block}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#08172c;border-top:1px solid #2a4d7a;border-radius:22px 22px 0 0;padding:14px 16px 30px}
-.sheet .top{position:sticky;top:-14px;display:flex;align-items:center;gap:10px;background:#08172c;padding:12px 0 8px;z-index:2}
-.sheet .top img{width:36px;height:36px;border-radius:10px;background:#fff}
-.x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #2a4d7a;background:#0b1c33;color:#fff;font-size:18px;cursor:pointer}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0e4d8f;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:30;max-width:92vw;text-align:center}
-footer{position:fixed;left:0;right:0;bottom:0;padding:8px;text-align:center;font-size:11px;color:#6f8fb3;background:rgba(5,9,20,.9)}
-</style></head><body>
-<header>
-<img src="trader-icon-192.svg" alt="Tr@der">
-<div><h1>Tr@der</h1><span class="ver">v<span id="ver">1.0</span> · visual</span></div>
-<div class="sp"></div>
-<button class="iconbtn" id="refresh" aria-label="Actualizar" title="Actualizar">↻</button>
-<button class="iconbtn" id="helpBtn" aria-label="Ayuda" title="Ayuda">?</button>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e6e8eb"><meta name="description" content="Registro privado de un piloto de trading simulado. No opera con dinero real."><link rel="icon" href="trader-icon-192.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="trader-icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script><title>Tr@der</title></head>
+<body><a class="skip" href="#main">Ir al panel</a><header class="app-header wrap">
+  <div id="brand"><a class="genda-identidad" href="./" aria-label="Inicio de Tr@der">
+    <span class="genda-brand-mark"><img src="trader-icon-192.svg" width="72" height="72" alt="" draggable="false"><small class="genda-version" aria-label="Versión 0.6.2">v0.6.2</small></span><strong class="genda-wordmark">Tr@der</strong>
+  </a></div>
+  <div class="top-access"><div class="top-actions" aria-label="Accesos de Tr@der">
+    <button type="button" class="icon" id="refresh" aria-label="Actualizar panel" title="Actualizar panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg></button>
+    <a class="icon" id="backup" href="api/export" download aria-label="Descargar copia JSON" title="Descargar copia JSON"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></svg></a>
+    <button type="button" class="icon genda-help" id="help-toggle" aria-label="Mostrar ayuda de Tr@der" title="Mostrar ayuda de Tr@der" aria-controls="ayuda" aria-expanded="false"><img src="trader-icon-192.svg" alt="" width="30" height="30" draggable="false"></button>
+  </div>
+  <span class="backup-library-note">Biblioteca privada no incluida en esta copia.</span>
+  </div>
 </header>
-<nav role="tablist" aria-label="Secciones">
-<button role="tab" aria-selected="true" data-p="bolsas"><span class="sym">↗</span>Bolsas</button>
-<button role="tab" aria-selected="false" data-p="noticias"><span class="sym">▤</span>Noticias</button>
-<button role="tab" aria-selected="false" data-p="piloto"><span class="sym">◎</span>Piloto</button>
-<button role="tab" aria-selected="false" data-p="reglas"><span class="sym">⚖</span>Reglas</button>
-<button role="tab" aria-selected="false" data-p="efectivo"><span class="sym">€</span>Efectivo</button>
-</nav>
-<main>
-<section class="panel on" id="p-bolsas"><div class="card empty"><span class="big">↗</span>Sin cierres cargados en esta vista visual.<p class="note">Bolsas vive en Tr@der, no en @genda. Aquí van los últimos cierres fechados con su contexto: un cierre no es tiempo real y nunca se presenta como tal.</p></div></section>
-<section class="panel" id="p-noticias"><div class="card empty"><span class="big">▤</span>Sin noticias cargadas.<p class="note">Noticias y Bolsas son vistas distintas: la noticia explica, el cierre fecha. No se mezclan.</p></div></section>
-<section class="panel" id="p-piloto"><div class="card empty"><span class="big">◎</span>Piloto ficticio, sin datos cargados.<p class="note">Sin integración de bróker y sin órdenes reales. Cualquier orden real la ejecutas tú personalmente, fuera de aquí.</p></div></section>
-<section class="panel" id="p-reglas"><div class="card empty"><span class="big">⚖</span>Sin reglas cargadas.<p class="note">El piloto compara reglas contra comprar y mantener y contra quedarse en efectivo, con datos ficticios.</p></div></section>
-<section class="panel" id="p-efectivo"><div class="card empty"><span class="big">€</span>Sin efectivo cargado.<p class="note">El efectivo es una de las tres patas de la comparación. Patrimonio y €conomi@ van separados de Tr@der.</p></div></section>
-
-<details><summary>◎ El piloto, en claro</summary><div class="body">
-<p>Es un piloto ficticio: sirve para comparar reglas sin dinero real en juego.</p>
-<p>Tres patas, siempre las mismas: la regla que se prueba, comprar y mantener, y el efectivo. Si una pata falta, la comparación no vale.</p>
-<p class="note">Orientación y comparación no son una orden de compra ni de venta.</p></div></details>
-
-<details><summary>↗ Cierres, no tiempo real</summary><div class="body">
-<p>Cada cierre lleva su fecha. Un cierre de ayer no se disfraza de precio de ahora.</p>
-<p>El contexto va en lenguaje comprensible: qué pasó y por qué importa, sin humo.</p></div></details>
-
-<details><summary>⛨ Límites</summary><div class="body">
-<p>Sin bróker conectado. Sin órdenes reales. Sin extractos ni posiciones en esta vista.</p>
-<p>Un saldo de un informe antiguo no es el saldo actual, y aquí no se pinta ninguno.</p></div></details>
-
-<details><summary>? Preguntas frecuentes</summary><div class="body">
-<input class="search" id="faqSearch" type="search" placeholder="Buscar en la ayuda…" aria-label="Buscar en la ayuda">
-<div id="faqList">
-<p><b>¿Dónde está cada cosa?</b><br>Bolsas, los cierres fechados. Noticias, el contexto. Piloto, la comparación ficticia. Reglas y Efectivo, las otras dos patas.</p>
-<p><b>¿Esto opera de verdad?</b><br>No. Es piloto ficticio, sin bróker y sin órdenes reales. Las órdenes reales las ejecutas tú.</p>
-<p><b>¿Los precios son en tiempo real?</b><br>No. Son últimos cierres fechados, y se dicen como lo que son.</p>
-<p><b>¿Esta vista tiene mis datos?</b><br>No. Es la vuelta visual con el logo nuevo, sin conexión a datos y sin cambiar ninguno.</p>
-<p><b>¿Se actualiza sola?</b><br>Al abrir comprueba su versión y, si hay una nueva publicada, se recarga en ella. El ↻ fuerza la comprobación.</p>
-</div></div></details>
-</main>
-<div class="overlay" id="help"><div class="sheet" role="dialog" aria-label="Ayuda">
-<div class="top"><img src="trader-icon-192.svg" alt=""><b>Ayuda · Tr@der</b><button class="x" id="helpX" aria-label="Cerrar">✕</button></div>
-<p class="note">Símbolos: ↗ Bolsas · ▤ Noticias · ◎ Piloto · ⚖ Reglas · € Efectivo · ↻ actualizar · ? ayuda · ✕ cerrar.</p>
-<p>Todo arranca plegado. Toca una sección arriba y despliega solo lo que necesites.</p>
-<p>En Opera: abre esta dirección y añádela a la pantalla de inicio; debe proponer «Tr@der» con su T azul de cascos.</p>
-<p id="updateStatus" class="note"></p>
+<main id="main" class="wrap"><details id="backup-loader" class="faq-panel backup-loader">
+<summary>Cargar JSON</summary>
+<p>Abre una copia de Tr@der en este dispositivo. El fichero no se envía y el registro actual no cambia.</p>
+<label for="backup-file">Elegir copia de Tr@der</label>
+<input id="backup-file" type="file" accept=".json,application/json" aria-describedby="backup-file-notice">
+<p id="backup-file-notice" role="status" aria-live="polite"></p>
+<div id="backup-file-confirm" class="backup-file-confirm" hidden>
+<p><strong>¿Quieres una copia de seguridad del registro actual antes de abrir este fichero?</strong></p>
+<div class="backup-file-actions">
+<button id="backup-file-save-current" type="button" class="backup-file-clear">Hacer copia y cargar</button>
+<button id="backup-file-skip" type="button" class="backup-file-clear">Cargar sin copia</button>
+<button id="backup-file-cancel" type="button" class="backup-file-clear">Cancelar</button>
 </div></div>
-<div id="toast"></div>
-<footer>Tr@der v<span class="ver2">1.0</span> · vista visual, sin datos conectados</footer>
-<script>
-var VERSION="1.0";
-document.getElementById("ver").textContent=VERSION;
-document.querySelector(".ver2").textContent=VERSION;
-var tabs=document.querySelectorAll("nav button");
-tabs.forEach(function(b){b.addEventListener("click",function(){
- tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
- b.setAttribute("aria-selected","true");
- document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
- document.getElementById("p-"+b.dataset.p).classList.add("on");
- window.scrollTo({top:0});
-})});
-var help=document.getElementById("help");
-document.getElementById("helpBtn").addEventListener("click",function(){help.classList.add("on")});
-document.getElementById("helpX").addEventListener("click",function(){help.classList.remove("on")});
-help.addEventListener("click",function(ev){if(ev.target===help)help.classList.remove("on")});
-document.addEventListener("keydown",function(ev){if(ev.key==="Escape")help.classList.remove("on")});
-document.getElementById("faqSearch").addEventListener("input",function(){
- var q=this.value.toLowerCase();
- document.querySelectorAll("#faqList p").forEach(function(p){
-  p.style.display=p.textContent.toLowerCase().indexOf(q)>-1?"":"none";});
-});
-function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";
- setTimeout(function(){t.style.display="none"},3500);}
-function newer(a,b){var pa=String(a).split("."),pb=String(b).split(".");
- for(var i=0;i<Math.max(pa.length,pb.length);i++){
-  var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
-  if(x!==y)return x>y;}return false;}
-var checking=false;
-function checkUpdate(force){
- if(checking)return;checking=true;
- var btn=document.getElementById("refresh");btn.classList.add("checking");
- var st=document.getElementById("updateStatus");
- function done(){checking=false;btn.classList.remove("checking");}
- if(!/^https?:$/.test(location.protocol)){done();
-  st.textContent="Archivo suelto v"+VERSION+": foto fija, no se actualiza solo.";
-  if(force)toast("Foto fija v"+VERSION);return;}
- fetch("assets/version.json?t="+Date.now(),{cache:"no-store"})
- .then(function(r){if(!r.ok)throw new Error("version");return r.json();})
- .then(function(d){done();
-  if(d&&d.version&&newer(d.version,VERSION)){
-   st.textContent="Nueva versión v"+d.version+": recargando…";
-   var u=new URL(location.href);u.searchParams.set("v",d.version);
-   u.searchParams.set("t",Date.now());location.replace(u.toString());
-  }else{st.textContent="Ya estás en la última versión (v"+VERSION+").";
-   if(force)toast("Ya estás en la última versión v"+VERSION);}})
- .catch(function(){done();st.textContent="No se pudo comprobar la versión.";
-  if(force)toast("No se pudo comprobar la versión");});
-}
-document.getElementById("refresh").addEventListener("click",function(){checkUpdate(true)});
-checkUpdate(false);
-</script></body></html>
+<div id="backup-file-output" hidden></div>
+<button id="backup-file-clear" type="button" class="backup-file-clear" hidden>Quitar la copia de la vista</button>
+<details id="manual-backup-list"><summary>Copias manuales guardadas</summary><div id="manual-backup-list-items" aria-live="polite"></div></details>
+</details><section id="ayuda" class="faq-panel" aria-labelledby="faq-title" hidden><div class="faq-heading"><h2 id="faq-title">Ayuda · Preguntas frecuentes</h2><button class="icon" id="help-close" type="button" aria-label="Cerrar ayuda" title="Cerrar ayuda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div><p class="meta">Qué puedes esperar de Tr@der y cómo conservar el registro.</p><div class="rules">
+<details><summary>¿Tengo que dar una orden?</summary><p>No. El agente comprueba el cierre semanal aunque no tengas abierta la app. El botón de actualizar solo recarga lo ya guardado; no ejecuta la prueba ni envía una orden.</p></details>
+<details><summary>¿Hay dinero real o acceso a mis cuentas?</summary><p>No. Las tres carteras parten de 1.000 € ficticios. El piloto utiliza cotizaciones públicas. No tiene conexión bancaria ni con un bróker.</p></details>
+<details><summary>¿Dónde veo qué ha hecho y por qué?</summary><p>En Registro, abre el corte que te interese. Verás el cierre, la señal, el movimiento si lo hubo y los costes de la simulación. Si falta precio, el corte lo dice expresamente.</p></details>
+<details><summary>¿Qué guarda la copia JSON?</summary><p>Incluye la versión del método, la fuente, los cortes y los valores simulados. Sirve para revisar o conservar el piloto fuera de la app. La descarga no cambia nada y no contiene cuentas, claves ni datos bancarios.</p><p><a class="text-link" href="api/export" download>Descargar copia JSON</a></p></details>
+<details><summary>¿Cómo la abro sin la barra de Ópera?</summary><p>En Ópera, toca ⋮ junto a la dirección. Elige Instalar si aparece, o Añadir a → Pantalla de inicio. Después abre Tr@der desde ese icono, no desde un enlace. Las opciones dependen del navegador y del móvil.</p></details>
+</div></section><nav class="views" aria-label="Vistas" role="tablist"><button role="tab" id="tab-resumen" aria-selected="true" aria-controls="resumen" tabindex="0">Resumen</button><button role="tab" id="tab-registro" aria-selected="false" aria-controls="registro" tabindex="-1">Registro</button><button role="tab" id="tab-reglas" aria-selected="false" aria-controls="reglas" tabindex="-1">Reglas</button><button role="tab" id="tab-noticias" aria-selected="false" aria-controls="noticias" tabindex="-1">Noticias</button><button role="tab" id="tab-bolsas" aria-selected="false" aria-controls="bolsas" tabindex="-1">Bolsas</button></nav>
+<p id="error" class="error" role="alert" hidden>No he podido cargar el registro. Prueba «Actualizar panel».</p>
+<section id="resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0"><section class="hero"><p class="eyebrow"><span aria-hidden="true"></span> SIMULACIÓN · SIN DINERO REAL</p><h1>Estado del piloto</h1><p id="link" class="link-state">Comprobando enlace con el agente…</p><div class="progress-label"><span id="phase" role="status">Cargando seguimiento…</span><strong id="count">0 / 8</strong></div><progress id="progress" value="0" max="8" aria-label="Cortes registrados de ocho"></progress><p id="next" class="meta">Los datos se muestran tras verificar cada cierre.</p></section>
+<h2 class="section-title">Valor simulado</h2><p class="meta" id="asof">Sin valoración semanal registrada.</p><div class="grid"><article class="card primary"><span class="over">AGENTE</span><h3>Regla semanal</h3><strong id="agent" class="amount">—</strong><p id="agent-note">Compra o vende solo en la simulación.</p></article><article class="card"><span class="over">REFERENCIA</span><h3>Compra y mantiene</h3><strong id="ref" class="amount">—</strong><p id="ref-note">El mismo ETF y los mismos costes.</p></article><article class="card"><span class="over">CONTROL</span><h3>Efectivo</h3><strong id="cash" class="amount">—</strong><p>Sin operaciones ni intereses simulados.</p></article></div><aside class="notice"><div><strong>Cierre inicial de referencia</strong><p id="anchor">—</p></div><a id="source" href="https://www.borsaitaliana.it/borsa/etf/scheda/IE00BK5BQT80-ETFP.html?lang=it" target="_blank" rel="noopener noreferrer">Ver fuente</a></aside></section>
+<section id="registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden><h2>Registro semanal</h2><p class="meta">Abre un corte para ver el precio, la señal y los costes.</p><div id="rows"><p class="notice">Aún no hay operaciones ni cortes semanales.</p></div></section>
+<section id="reglas" role="tabpanel" aria-labelledby="tab-reglas" tabindex="0" hidden><h2>Cómo se hará la prueba</h2><div class="rules"><details><summary>Qué compara el agente</summary><p>Tres carteras arrancan con 1.000 € ficticios. El agente aplica una regla a VWCE; la referencia compra y mantiene el mismo ETF; el control conserva efectivo al 0 %.</p></details><details><summary>Cuándo entra o sale</summary><p>Si el cierre semanal sube más del 1 % respecto al anterior, puede entrar; si baja más del 1 %, puede salir. Una señal no se aplica hasta el siguiente cierre semanal verificado. Si faltan datos, no se inventan ni se arrastran señales.</p></details><details><summary>Costes y límites</summary><p>Hasta 500 € por entrada, solo unidades enteras. Coste ficticio: 2 € más un 0,10 % por operación. Sin impuestos, apalancamiento ni conexión con un bróker. Ocho semanas prueban el funcionamiento, no la rentabilidad futura.</p></details></div></section>
+<section id="noticias" role="tabpanel" aria-labelledby="tab-noticias" tabindex="0" hidden>
+  <h2>Noticias</h2>
+  <p class="meta">Selección revisada el <time datetime="2026-12-13">13 de diciembre de 2026</time>. No cambia las reglas del piloto.</p>
+  <div class="news-filters">
+    <div class="news-scopes" role="group" aria-label="Filtrar por alcance">
+      <button type="button" aria-pressed="true" data-news-filter="all">Todas</button>
+      <button type="button" aria-pressed="false" data-news-filter="portfolio">Mi cartera</button>
+      <button type="button" aria-pressed="false" data-news-filter="general">Generales</button>
+    </div>
+    <div class="news-topic"><label for="news-topic">Tema</label><select id="news-topic"><option value="all">Todos</option><option value="funds">Fondos</option><option value="rates">Tipos de interés</option><option value="inflation">Inflación</option><option value="energy">Energía y geopolítica</option></select></div>
+  </div>
+  <p class="meta news-count" id="news-count" role="status">5 noticias</p>
+  <p class="meta">Los dos ejemplos del filtro «Mi cartera» son ficticios y no representan posiciones de nadie.</p>
+  <div id="news-list">
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
+      <summary><span class="news-mark">Mi cartera · Ejemplo ficticio</span><strong>Ejemplo A: un fondo absorbe a otro</strong></summary>
+      <p><b>Qué pasó:</b> En este escenario inventado, Fondo A absorbe a Fondo B.</p>
+      <p><b>Por qué importa:</b> Comprueba qué fondo continúa y confirma con la gestora los cambios y la fecha.</p>
+    </details>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
+      <summary><span class="news-mark">Mi cartera · Ejemplo ficticio</span><strong>Ejemplo B: cambio de participaciones</strong></summary>
+      <p><b>Qué pasó:</b> En este escenario inventado, dos fondos pasan a ser uno.</p>
+      <p><b>Por qué importa:</b> Antes de concluir que ya ocurrió, contrasta la fecha y las condiciones.</p>
+    </details>
+    <details class="news-card" data-news-scope="general" data-news-topic="rates">
+      <summary><span class="news-mark">Economía · Próxima cita · <time datetime="2026-12-17">17 dic</time></span><strong>El BCE se reúne para decidir sobre los tipos</strong></summary>
+      <p><b>Qué mirar:</b> El BCE tiene prevista su rueda de prensa el 17 de diciembre. La decisión aún no se ha publicado en la fecha de esta selección.</p>
+      <p><b>Por qué importa:</b> Los tipos influyen en el coste de los préstamos y en lo que rinden los depósitos. También afectan al precio de los bonos que ya están en circulación.</p>
+      <p><a class="text-link" href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" rel="noopener noreferrer" target="_blank">Ver calendario oficial del BCE</a></p>
+    </details>
+    <details class="news-card" data-news-scope="general" data-news-topic="inflation">
+      <summary><span class="news-mark">Economía · Dato provisional · <time datetime="2026-11-27">27 nov</time></span><strong>El INE adelantó un 4,1 % de inflación en noviembre</strong></summary>
+      <p><b>Qué significa:</b> Según el dato adelantado, la cesta de consumo costaba un 4,1 % más que un año antes. Es una estimación, no el dato definitivo ni una subida mensual.</p>
+      <p><b>Por qué importa:</b> Las cifras de rentabilidad no descuentan automáticamente lo que suben los precios. El IPC ayuda a distinguir lo que ganas en euros de lo que ganas en poder de compra.</p>
+      <p><a class="text-link" href="https://www.ine.es/dyngs/Prensa/es/adIPC1126.htm" rel="noopener noreferrer" target="_blank">Ver la nota del INE</a></p>
+    </details>
+    <details class="news-card" data-news-scope="general" data-news-topic="energy">
+      <summary><span class="news-mark">Energía y geopolítica · <time datetime="2026-12-11">11 dic</time></span><strong>El petróleo repunta en diciembre tras caer en noviembre</strong></summary>
+      <p><b>Qué pasó:</b> La Agencia Internacional de la Energía señala que el precio de referencia del crudo del mar del Norte bajó en noviembre y repuntó a comienzos de diciembre, cuando volvieron las interrupciones del suministro. No todos los indicadores del petróleo se movieron igual.</p>
+      <p><b>Por qué importa:</b> El crudo influye en el transporte, la energía y la inflación. Mirar qué precio mueve el titular ayuda a no confundir un repunte puntual con una tendencia.</p>
+      <p><a class="text-link" href="https://www.iea.org/reports/oil-market-report-december-2026" rel="noopener noreferrer" target="_blank">Ver el informe de la AIE</a></p>
+    </details>
+  </div>
+  <p class="notice" id="news-empty" hidden>No hay noticias con esos filtros.</p>
+</section>
+<section id="bolsas" class="market-panel" role="tabpanel" aria-labelledby="tab-bolsas" tabindex="0" hidden>
+  <div class="market-head"><p class="eyebrow"><span aria-hidden="true"></span> PANORAMA DE MERCADO</p><h2>Bolsas</h2><p class="meta">Qué ha pasado y cómo se ve en la gráfica. Todo aquí; las fuentes están al final.</p></div>
+  <article class="card market-brief" aria-labelledby="market-lead">
+    <p class="over" id="market-stamp">Lectura del 14/12/2026 · 20:10</p>
+    <h3 id="market-lead">España baja un poco; Europa, sin una dirección común</h3>
+    <dl class="market-readout">
+      <div><dt>La última sesión</dt><dd>El IBEX bajó ligeramente. En Europa unas bolsas subieron y otras bajaron. EE. UU. seguía abierto a la hora del resumen.</dd></div>
+      <div><dt>El último mes</dt><dd>En las gráficas consultadas el 14/12, los fondos de España, zona euro y EE. UU. terminaban más abajo de donde empezaban, con altibajos. Es una lectura de la dirección, no el porcentaje mensual de los índices.</dd></div>
+      <div><dt>Qué vigilar</dt><dd>El BCE decide sobre los tipos de interés el jueves 17 de diciembre.</dd></div>
+    </dl>
+    <p class="market-takeaway"><strong>Qué saco de esto:</strong> un día flojo no define una tendencia, y que un mercado baje no lo convierte en una oportunidad de compra.</p>
+    <details class="market-help"><summary>Fuentes de la lectura</summary><p><a class="text-link" href="https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-sostiene-19000-puntos-pese-ceder-013-20261214180200.html" target="_blank" rel="noopener noreferrer">Europa Press · cierre europeo</a><br><a class="text-link" href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener noreferrer">BCE · calendario oficial</a></p></details>
+  </article>
+  <article class="card market-chart-card" aria-labelledby="market-chart-title">
+    <p class="meta market-selector-label">Elige una región para ver el recorrido de un mes.</p><div class="market-regions" role="group" aria-label="Elegir mercado">
+      <button type="button" data-market="es" aria-pressed="true">España</button><button type="button" data-market="eu" aria-pressed="false">Zona euro</button><button type="button" data-market="us" aria-pressed="false">EE. UU.</button>
+    </div>
+    <h3 id="market-chart-title">IBEX 35</h3>
+    <p class="meta" id="market-region-stamp">Lectura del 14/12/2026 · 20:10</p>
+    <dl class="market-region-readout" id="market-region-readout" aria-live="polite">
+      <div><dt>¿Hacia dónde?</dt><dd id="market-direction"></dd></div>
+      <div><dt>¿Cuánto?</dt><dd id="market-magnitude"></dd></div>
+      <div><dt>¿Qué no sabemos?</dt><dd id="market-unknown"></dd></div>
+    </dl>
+    <p class="meta" id="market-chart-note"></p><div id="market-chart-host"></div>
+    <p class="meta market-chart-credit">Gráfica de TradingView · El dato puede llevar retraso. El porcentaje del gráfico es diario, no mensual; el recorrido de la línea sí es de un mes. La lectura de arriba tiene su propia fecha.</p>
+    <details class="market-help"><summary>Cómo leer la gráfica en 10 segundos</summary><p><strong>Dirección:</strong> compara los extremos de la línea. <strong>Movimiento:</strong> fíjate en cuánto sube y baja entre medias. Dos gráficas pueden acabar igual y haber tenido recorridos muy distintos. No compares solo por lo inclinada que parece la línea: cada gráfico tiene su propia escala.</p><p>El gráfico muestra un fondo que intenta seguir el índice, no el índice. La divisa, los costes y el horario de cotización pueden causar diferencias. Consulta informativa: no genera señales ni alimenta el piloto.</p></details>
+  </article>
+  <details class="market-index-sources"><summary>Abrir las fuentes oficiales de los tres índices</summary>
+  <div class="market-grid">
+    <article class="card market-card"><span class="over">España</span><h3>IBEX 35</h3><p>Referencia de la bolsa española.</p><a class="text-link market-link" href="https://www.bolsasymercados.es/es/bme-exchange/indices/ibex/historico/ibex-35-es0si0000005.html" target="_blank" rel="noopener noreferrer">Ver cierres en BME <span aria-hidden="true">↗</span></a></article>
+    <article class="card market-card"><span class="over">Zona euro</span><h3>EURO STOXX 50</h3><p>Grandes empresas de la zona euro.</p><a class="text-link market-link" href="https://stoxx.com/index/sx5e/" target="_blank" rel="noopener noreferrer">Ver índice en STOXX <span aria-hidden="true">↗</span></a></article>
+    <article class="card market-card"><span class="over">Estados Unidos</span><h3>S&amp;P 500</h3><p>Grandes empresas estadounidenses.</p><a class="text-link market-link" href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener noreferrer">Ver cierres en FRED <span aria-hidden="true">↗</span></a></article>
+  </div>
+  </details>
+</section>
+<footer>Tr@der · Panel privado · Solo simulación</footer></main></body></html>
