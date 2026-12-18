@@ -1,5 +1,6 @@
 import {markets,regionReading,chartUrl} from './markets.mjs';
 import {wireTraderBackup} from './backup.mjs';
+import {initPilot} from './pilot.mjs';
 'use strict';
 const by=id=>document.getElementById(id);
 const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}), pc=new Intl.NumberFormat('es-ES',{style:'percent',maximumFractionDigits:2});
@@ -75,11 +76,13 @@ by('refresh').addEventListener('click',sync);
 /* Copia estática: el registro vivo vive en el servidor privado del original.
    Sin api/pilot.json propio no se inventan valores: el panel queda en su
    estado inicial y «Actualizar panel» reproduce el aviso de error del original. */
-by('phase').textContent='Esperando el primer corte';
+by('phase').textContent='Piloto en marcha · sesión 1 de 5 (18/12)';
+filterNews();
+initPilot();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Autoactualización del paquete Mus@ (sin equivalente visible en el original):
    si assets/version.json publica una versión mayor, se recarga en ella. */
-const PKG_VERSION='1.1';
+const PKG_VERSION='2.0';
 function pkgNewer(a,b){const pa=String(a).split('.'),pb=String(b).split('.');for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;if(x!==y)return x>y;}return false;}
 if(/^https?:$/.test(location.protocol))fetch('assets/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.version&&pkgNewer(d.version,PKG_VERSION)){const u=new URL(location.href);u.searchParams.set('v',d.version);u.searchParams.set('t',Date.now());location.replace(u.toString());}}).catch(()=>{});

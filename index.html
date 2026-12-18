@@ -1,7 +1,7 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e6e8eb"><meta name="description" content="Registro privado de un piloto de trading simulado. No opera con dinero real."><link rel="icon" href="trader-icon-192.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="trader-icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script><title>Tr@der</title></head>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e6e8eb"><meta name="description" content="Panel del piloto de trading simulado de Mus@: cartera, sala de agentes, diario, informe, noticias reales y bolsas. No opera con dinero real."><link rel="icon" href="trader-icon-192.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="trader-icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script><title>Tr@der</title></head>
 <body><a class="skip" href="#main">Ir al panel</a><header class="app-header wrap">
   <div id="brand"><a class="genda-identidad" href="./" aria-label="Inicio de Tr@der">
-    <span class="genda-brand-mark"><img src="trader-icon-192.svg" width="72" height="72" alt="" draggable="false"><small class="genda-version" aria-label="Versión 0.6.2">v0.6.2</small></span><strong class="genda-wordmark">Tr@der</strong>
+    <span class="genda-brand-mark"><img src="trader-icon-192.svg" width="72" height="72" alt="" draggable="false"><small class="genda-version" aria-label="Versión 2.0">v2.0</small></span><strong class="genda-wordmark">Tr@der</strong>
   </a></div>
   <div class="top-access"><div class="top-actions" aria-label="Accesos de Tr@der">
     <button type="button" class="icon" id="refresh" aria-label="Actualizar panel" title="Actualizar panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg></button>
@@ -33,53 +33,152 @@
 <details><summary>¿Dónde veo qué ha hecho y por qué?</summary><p>En Registro, abre el corte que te interese. Verás el cierre, la señal, el movimiento si lo hubo y los costes de la simulación. Si falta precio, el corte lo dice expresamente.</p></details>
 <details><summary>¿Qué guarda la copia JSON?</summary><p>Incluye la versión del método, la fuente, los cortes y los valores simulados. Sirve para revisar o conservar el piloto fuera de la app. La descarga no cambia nada y no contiene cuentas, claves ni datos bancarios.</p><p><a class="text-link" href="api/export" download>Descargar copia JSON</a></p></details>
 <details><summary>¿Cómo la abro sin la barra de Ópera?</summary><p>En Ópera, toca ⋮ junto a la dirección. Elige Instalar si aparece, o Añadir a → Pantalla de inicio. Después abre Tr@der desde ese icono, no desde un enlace. Las opciones dependen del navegador y del móvil.</p></details>
-</div></section><nav class="views" aria-label="Vistas" role="tablist"><button role="tab" id="tab-resumen" aria-selected="true" aria-controls="resumen" tabindex="0">Resumen</button><button role="tab" id="tab-registro" aria-selected="false" aria-controls="registro" tabindex="-1">Registro</button><button role="tab" id="tab-reglas" aria-selected="false" aria-controls="reglas" tabindex="-1">Reglas</button><button role="tab" id="tab-noticias" aria-selected="false" aria-controls="noticias" tabindex="-1">Noticias</button><button role="tab" id="tab-bolsas" aria-selected="false" aria-controls="bolsas" tabindex="-1">Bolsas</button></nav>
+<details><summary>¿Qué es la Sala de agentes?</summary><p>Es la vista donde se ve cómo trabaja el equipo del piloto de Mus@: el analista de bolsa española y europea, el analista de ETFs globales y el gestor de riesgo. Cada tarjeta dice su función, su criterio actual, su estado y su última aportación fechada. La parrilla de riesgo manda: si un analista propone algo que la rompe, no se hace.</p></details>
+<details><summary>¿Qué piloto muestra el Resumen?</summary><p>El piloto propio de Mus@: 1.000 € simulados, estrategia «catalizadores fechados + confirmación de rebote» y parrilla de riesgo dura. Es una cuenta distinta de la del piloto de Lun@; las dos se comparan al final, registro contra registro. Todo es simulación en papel: sin dinero real, sin bróker y sin órdenes reales.</p></details>
+<details><summary>¿Cómo relleno el diario o el informe?</summary><p>En Registro, el formulario del diario añade operaciones o notas a la tabla: el importe y el coste (2 € + 0,10 % en compras y ventas) se calculan solos. En Informe, el formulario de corte se guarda en este dispositivo y se puede descargar como fichero. Diario e informe se pueden exportar e importar en JSON desde sus propias vistas.</p></details>
+<details><summary>¿Las noticias y los precios son en tiempo real?</summary><p>No. Las noticias son reales y llevan fecha, fuente y enlace, pero son una selección fechada, no un flujo en directo. Los precios de Bolsas son últimos cierres o últimos precios disponibles con su fecha y hora; nunca se presentan como tiempo real si no lo son. Precio no verificable = no se opera y no se pinta.</p></details>
+<details><summary>¿Qué significa la cuenta atrás del Resumen?</summary><p>El tiempo que falta para el próximo corte programado del piloto: revisiones al cierre del 18, 21, 22 y 23 de diciembre a las 18:00 y liquidación total el 24 de diciembre a las 13:00 (hora de Madrid). Al llegar un corte, se aplica la parrilla: stops, objetivos, invalidaciones y la regla del hito.</p></details>
+</div></section><nav class="views" aria-label="Vistas" role="tablist"><button role="tab" id="tab-resumen" aria-selected="true" aria-controls="resumen" tabindex="0">Resumen</button><button role="tab" id="tab-agentes" aria-selected="false" aria-controls="agentes" tabindex="-1">Agentes</button><button role="tab" id="tab-registro" aria-selected="false" aria-controls="registro" tabindex="-1">Registro</button><button role="tab" id="tab-informe" aria-selected="false" aria-controls="informe" tabindex="-1">Informe</button><button role="tab" id="tab-reglas" aria-selected="false" aria-controls="reglas" tabindex="-1">Reglas</button><button role="tab" id="tab-noticias" aria-selected="false" aria-controls="noticias" tabindex="-1">Noticias</button><button role="tab" id="tab-bolsas" aria-selected="false" aria-controls="bolsas" tabindex="-1">Bolsas</button></nav>
 <p id="error" class="error" role="alert" hidden>No he podido cargar el registro. Prueba «Actualizar panel».</p>
-<section id="resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0"><section class="hero"><p class="eyebrow"><span aria-hidden="true"></span> SIMULACIÓN · SIN DINERO REAL</p><h1>Estado del piloto</h1><p id="link" class="link-state">Comprobando enlace con el agente…</p><div class="progress-label"><span id="phase" role="status">Cargando seguimiento…</span><strong id="count">0 / 8</strong></div><progress id="progress" value="0" max="8" aria-label="Cortes registrados de ocho"></progress><p id="next" class="meta">Los datos se muestran tras verificar cada cierre.</p></section>
-<h2 class="section-title">Valor simulado</h2><p class="meta" id="asof">Sin valoración semanal registrada.</p><div class="grid"><article class="card primary"><span class="over">AGENTE</span><h3>Regla semanal</h3><strong id="agent" class="amount">—</strong><p id="agent-note">Compra o vende solo en la simulación.</p></article><article class="card"><span class="over">REFERENCIA</span><h3>Compra y mantiene</h3><strong id="ref" class="amount">—</strong><p id="ref-note">El mismo ETF y los mismos costes.</p></article><article class="card"><span class="over">CONTROL</span><h3>Efectivo</h3><strong id="cash" class="amount">—</strong><p>Sin operaciones ni intereses simulados.</p></article></div><aside class="notice"><div><strong>Cierre inicial de referencia</strong><p id="anchor">—</p></div><a id="source" href="https://www.borsaitaliana.it/borsa/etf/scheda/IE00BK5BQT80-ETFP.html?lang=it" target="_blank" rel="noopener noreferrer">Ver fuente</a></aside></section>
-<section id="registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden><h2>Registro semanal</h2><p class="meta">Abre un corte para ver el precio, la señal y los costes.</p><div id="rows"><p class="notice">Aún no hay operaciones ni cortes semanales.</p></div></section>
-<section id="reglas" role="tabpanel" aria-labelledby="tab-reglas" tabindex="0" hidden><h2>Cómo se hará la prueba</h2><div class="rules"><details><summary>Qué compara el agente</summary><p>Tres carteras arrancan con 1.000 € ficticios. El agente aplica una regla a VWCE; la referencia compra y mantiene el mismo ETF; el control conserva efectivo al 0 %.</p></details><details><summary>Cuándo entra o sale</summary><p>Si el cierre semanal sube más del 1 % respecto al anterior, puede entrar; si baja más del 1 %, puede salir. Una señal no se aplica hasta el siguiente cierre semanal verificado. Si faltan datos, no se inventan ni se arrastran señales.</p></details><details><summary>Costes y límites</summary><p>Hasta 500 € por entrada, solo unidades enteras. Coste ficticio: 2 € más un 0,10 % por operación. Sin impuestos, apalancamiento ni conexión con un bróker. Ocho semanas prueban el funcionamiento, no la rentabilidad futura.</p></details></div></section>
+<section id="resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0"><section class="hero"><p class="eyebrow"><span aria-hidden="true"></span> SIMULACIÓN · SIN DINERO REAL</p><h1>Estado del piloto</h1><p id="link" class="link-state">Piloto propio de Mus@ · cuenta simulada separada de la de Lun@</p><div class="progress-label"><span id="phase" role="status">Piloto en marcha · sesión 1 de 5 (18/12)</span><strong id="count">0 / 5 cortes</strong></div><progress id="progress" value="0" max="5" aria-label="Cortes registrados de cinco"></progress><p id="next" class="meta">Próximo corte: hoy 18/12 a las 18:00 · faltan <strong id="countdown">—</strong></p></section>
+<h2 class="section-title">Valor simulado</h2><p class="meta" id="asof">Valoración de apertura a precios de entrada · cierre del 17/12/2026. La valoración del corte de hoy se registra a las 18:00.</p><div class="grid"><article class="card primary"><span class="over">EQUITY · PILOTO MUS@</span><h3>Capital simulado</h3><strong id="agent" class="amount">993,38 €</strong><p id="agent-note">−6,62 € (−0,66 %) · solo costes de entrada. 3 operaciones ficticias.</p></article><article class="card"><span class="over">INVERTIDO</span><h3>Posiciones abiertas</h3><strong id="ref" class="amount">620,03 €</strong><p id="ref-note">62,0 % de la cuenta · 3 posiciones, una por sector.</p></article><article class="card"><span class="over">EFECTIVO</span><h3>Reserva</h3><strong id="cash" class="amount">373,35 €</strong><p>37,3 % · por encima de la reserva intocable de 250 €.</p></article></div>
+<h2 class="section-title">Posiciones del piloto</h2>
+<div class="pos-list" id="pos-list"></div>
+<h2 class="section-title">Semáforo de la parrilla de riesgo</h2>
+<div class="risk-grid" id="risk-grid"></div>
+<p class="meta">Parrilla escrita antes de operar; no se cambia durante el piloto. La modifica solo Mus@, por escrito y antes de una sesión.</p>
+<aside class="notice"><div><strong>Cierre inicial de referencia</strong><p id="anchor">Benchmarks del piloto: EXW1 (EURO STOXX 50) 61,18 € e IBEX 35 18.838,2 · cierre 17/12/2026</p></div><a id="source" href="https://stockanalysis.com/quote/etr/EXW1/history/" target="_blank" rel="noopener noreferrer">Ver fuente</a></aside></section>
+<section id="agentes" role="tabpanel" aria-labelledby="tab-agentes" tabindex="0" hidden>
+  <h2>Sala de agentes</h2>
+  <p class="meta">El equipo que trabaja el piloto de Mus@. Mus@ coordina y decide; los analistas proponen; el gestor de riesgo veta lo que rompa la parrilla. Aquí se ve qué hace cada uno, en qué está y cuándo aportó por última vez.</p>
+  <div class="agent-flow" aria-label="Cómo trabaja el equipo">
+    <p><strong>Cómo trabajan:</strong> 1 · Los analistas traen candidatos con precio verificado, fuente y catalizador fechado. 2 · El gestor de riesgo pasa cada propuesta por la parrilla. 3 · Mus@ fusiona en una sola cartera y registra el porqué. Sin precio verificable, no hay ficha: es la regla dura nº 1.</p>
+  </div>
+  <div id="agent-list" class="agent-list"></div>
+  <details class="agent-note"><summary>Descartes y prevalencia en la apertura (17/12)</summary>
+    <p>La cartera de 4 valores del analista europeo rompía la parrilla (una posición de 298 € &gt; 250 €, dos bancos = mismo sector, reserva de 112 € &lt; 250 €) y la de ETFs también (489 € por posición &gt; 250 €): <strong>la parrilla de riesgo prevaleció</strong> y la cartera quedó en 3 posiciones.</p>
+    <p><strong>Merlin Properties</strong> (propuesta del analista europeo) quedó en vigilancia, sin operar: sería la 4ª posición y su recorrido esperado no acredita el +6 % exigido por riesgo. <strong>EXW1</strong> no se compró —duplicaría exposición— y pasó a ser benchmark principal. <strong>Acciona Energía</strong>, excluida: el diferencial del canje de absorción (~1,1 %) no cubre los costes.</p>
+  </details>
+  <details class="agent-note"><summary>Criterio de diseño consultado a Lun@, creadora del original (18/12)</summary>
+    <p>Mus@ consultó a Lun@ en SLCK-04 antes de construir esta vista y se acordó: cada agente con <strong>estado real</strong> —pendiente, trabajando, validado o bloqueado—, última ejecución, fuente y fecha de datos, conclusión y aportación concreta; mostrar las discrepancias; <strong>no simular agentes trabajando</strong> ni confundir una sugerencia con una operación. El registro paper lleva costes desglosados y distingue dato ausente de cero; el informe de corte se <strong>congela</strong> y el histórico no se sobrescribe. Noticias con fuente original y hora; cierres etiquetados con su sesión, sin presentar un cierre anterior como precio en vivo. Lun@ no ha modificado su Tr@der: el desarrollo es solo de Mus@, en su aplicación.</p>
+  </details>
+  <details class="agent-note"><summary>Cuándo se cambia a un agente</summary>
+    <p>Si aporta un precio no verificable o de fuente errónea que pase a una ficha (tolerancia cero), si su candidato salta por stop por un hecho fechado que debió ver (fecha ex, festivo de su mercado, presentación) o si no entrega su revisión antes de la sesión encargada. Al gestor de riesgo no lo cambian los analistas.</p>
+  </details>
+</section>
+<section id="registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden><h2>Registro semanal</h2><p class="meta">Abre un corte para ver el precio, la señal y los costes.</p><div id="rows"><p class="notice">Aún no hay operaciones ni cortes semanales.</p></div>
+<h2 class="section-title">Diario del piloto de Mus@</h2>
+<p class="meta">Operaciones y valoraciones registradas, con precio, fuente y hora. Lo que añadas con el formulario se guarda en este dispositivo y entra en la misma tabla.</p>
+<div class="table-scroll"><table class="ops-table" id="ops-table"><thead><tr><th>Fecha</th><th>Operación</th><th>Precio</th><th>Importe</th><th>Coste</th><th>Equity</th></tr></thead><tbody id="ops-body"></tbody></table></div>
+<details class="form-panel" id="op-form-panel"><summary>Rellenar operación o nota del diario</summary>
+<form id="op-form" class="op-form">
+  <label>Fecha<input type="date" id="op-date" required value="2026-12-18"></label>
+  <label>Tipo<select id="op-type"><option value="compra">Compra simulada</option><option value="venta">Venta simulada</option><option value="valoracion">Valoración</option><option value="nota">Nota</option></select></label>
+  <label>Instrumento<input type="text" id="op-name" required maxlength="60" placeholder="Ej.: Banco Sabadell (SAB)"></label>
+  <label>Cantidad<input type="number" id="op-qty" min="0" step="any" value="0"></label>
+  <label>Precio (€)<input type="number" id="op-price" min="0" step="any" value="0"></label>
+  <label>Motivo / fuente<input type="text" id="op-note" maxlength="140" placeholder="Motivo y fuente del precio, con hora"></label>
+  <p class="meta" id="op-preview" role="status">Importe 0,00 € · coste 0,00 €</p>
+  <div class="form-actions"><button type="submit" class="btn-main">Añadir al diario</button><button type="button" class="btn-ghost" id="op-export">Exportar diario JSON</button><label class="btn-ghost file-label">Importar diario JSON<input type="file" id="op-import" accept=".json,application/json" hidden></label></div>
+  <p class="meta" id="op-msg" role="status"></p>
+</form></details>
+</section>
+<section id="informe" role="tabpanel" aria-labelledby="tab-informe" tabindex="0" hidden>
+  <h2>Informe del piloto</h2>
+  <p class="meta">Informe de corte rellenable: qué pasó, cuánto vale la cartera, qué se decide y por qué. Precargado con la apertura del 17/12; al guardar un corte queda en este dispositivo y se puede descargar.</p>
+  <form id="rep-form" class="op-form rep-form">
+    <label>Corte<select id="rep-cut"><option value="Apertura · 17/12/2026">Apertura · 17/12/2026</option><option value="Corte 18/12/2026 · 18:00">Corte 18/12/2026 · 18:00</option><option value="Corte 21/12/2026 · 18:00">Corte 21/12/2026 · 18:00</option><option value="Corte 22/12/2026 · 18:00">Corte 22/12/2026 · 18:00</option><option value="Corte 23/12/2026 · 18:00">Corte 23/12/2026 · 18:00</option><option value="Liquidación · 24/12/2026 · 13:00">Liquidación · 24/12/2026 · 13:00</option></select></label>
+    <label>Equity (€)<input type="number" id="rep-equity" step="any" value="993.38"></label>
+    <label>Resultado neto de costes (€)<input type="number" id="rep-result" step="any" value="-6.62"></label>
+    <label>Efectivo (€)<input type="number" id="rep-cash" step="any" value="373.35"></label>
+    <label>Invertido (€)<input type="number" id="rep-invested" step="any" value="620.03"></label>
+    <label class="wide">Decisiones tomadas<textarea id="rep-decisions" rows="4">Apertura del piloto con 3 posiciones (Sabadell, EXV3, Repsol). Sin entradas nuevas en la sesión del 18/12: revisión a las 16:30 y aplicación de invalidaciones al cierre.</textarea></label>
+    <label class="wide">Porqués<textarea id="rep-why" rows="4">Catalizadores fechados dentro de la ventana (dividendo de Sabadell con fecha ex 24/12, rebote europeo post-BCE del 17/12, Brent por Ormuz) y parrilla de riesgo cerrada antes de operar: peor caso con los tres stops, −44,25 €, dentro de la parada total de −50 €.</textarea></label>
+    <label class="wide">Próximos pasos<textarea id="rep-next" rows="3">Corte de hoy 18/12 a las 18:00: valorar al cierre con fuente y hora por posición, comparar con EXW1 e IBEX 35 y aplicar la regla del hito 1 (en pérdida neta, venta; en beneficio neto, puede seguir, máx. 2).</textarea></label>
+    <div class="form-actions"><button type="submit" class="btn-main">Guardar informe</button><button type="button" class="btn-ghost" id="rep-download">Descargar informe (.md)</button><button type="button" class="btn-ghost" id="rep-export">Exportar informe JSON</button><label class="btn-ghost file-label">Importar informe JSON<input type="file" id="rep-import" accept=".json,application/json" hidden></label></div>
+    <p class="meta" id="rep-msg" role="status"></p>
+  </form>
+  <h3 class="section-title">Informes guardados en este dispositivo</h3>
+  <div id="rep-list"><p class="notice">Todavía no has guardado ningún informe con el formulario.</p></div>
+</section>
+<section id="reglas" role="tabpanel" aria-labelledby="tab-reglas" tabindex="0" hidden><h2>Cómo se hará la prueba</h2><div class="rules"><details><summary>Qué compara el agente</summary><p>Tres carteras arrancan con 1.000 € ficticios. El agente aplica una regla a VWCE; la referencia compra y mantiene el mismo ETF; el control conserva efectivo al 0 %.</p></details><details><summary>Cuándo entra o sale</summary><p>Si el cierre semanal sube más del 1 % respecto al anterior, puede entrar; si baja más del 1 %, puede salir. Una señal no se aplica hasta el siguiente cierre semanal verificado. Si faltan datos, no se inventan ni se arrastran señales.</p></details><details><summary>Costes y límites</summary><p>Hasta 500 € por entrada, solo unidades enteras. Coste ficticio: 2 € más un 0,10 % por operación. Sin impuestos, apalancamiento ni conexión con un bróker. Ocho semanas prueban el funcionamiento, no la rentabilidad futura.</p></details></div>
+<h2 class="section-title">Parrilla de riesgo del piloto de Mus@</h2>
+<p class="meta">Escrita antes de operar. No se cambia durante el piloto; solo la modifica Mus@, por escrito y antes de una sesión.</p>
+<div class="rules">
+<details><summary>Tamaños y reserva</summary><p>Por posición: mínimo 150 €, máximo 250 € (25 %). Máximo 4 posiciones y 750 € invertidos. Reserva de efectivo intocable: 250 € (25 %); no se usa para promediar ni para «aprovechar caídas».</p></details>
+<details><summary>Stop, objetivo y breakeven</summary><p>Stop por posición: −5,00 % desde la entrada, sin ensanchar; pérdida máxima por posición (stop + costes): 17,00 €. Objetivo: +6,00 %, venta total; si llega a +4,00 %, el stop sube al breakeven de la posición. Breakeven de ida y vuelta: Sabadell +1,81 % · EXV3 +2,37 % · Repsol +2,33 %.</p></details>
+<details><summary>Límites de cartera</summary><p>Pérdida máxima en una sesión: 25 € (al tocarla, nada nuevo ese día). Alerta de cartera: −30 € (equity 970 €) → prohibido abrir. Parada total: −50 € (equity 950 €) → se vende todo y el piloto termina. Cupo total: 6 posiciones completas (12 operaciones) y 30 € de costes. Máximo 2 entradas por sesión; en la fase 1 (18/12), máximo 3 posiciones.</p></details>
+<details><summary>Disciplina de salida</summary><p>Sin ventas parciales, sin reentrada en un valor vendido por stop, sin promediar a la baja, sin apalancamiento, cortos ni derivados: solo contado y largo. Vencimiento por posición: 3 sesiones; al cierre de la 3ª sin stop ni objetivo, venta al cierre.</p></details>
+<details><summary>Hitos y liquidación</summary><p>Hito 1 (cierre 18/12): posición en pérdida neta de costes se vende al cierre; solo pasan al 21/12 las que estén en beneficio neto, máximo 2. El 23/12 al cierre, igual; la posición de Xetra se cierra el 23/12 porque Xetra cierra el 24. El 24/12, liquidación total antes de las 13:30. Nada abierto en Navidad.</p></details>
+<details><summary>Protocolo si cae el mercado</summary><p>Índice −2 % en el día → sin entradas. −3 % → venta de todo lo que esté en pérdida neta y stop a breakeven en el resto. −4,5 % o gap de apertura ≥ −3 % → liquidación total en 30 minutos. Valor que abre −7 % bajo su entrada → venta a la apertura y veto del valor en el piloto.</p></details>
+<details><summary>Estrategia: catalizadores fechados + rebote</summary><p>Solo se entra con un hecho fechado dentro de la ventana (dividendo con fecha ex, decisión del BCE ya tomada, choque de oferta de crudo) o con el sector líder del rebote post-sobreventa europea. Salidas por reglas (stop, objetivo, tiempo, mercado), no por corte semanal. Benchmarks propios: EXW1 e IBEX 35.</p></details>
+</div></section>
 <section id="noticias" role="tabpanel" aria-labelledby="tab-noticias" tabindex="0" hidden>
   <h2>Noticias</h2>
-  <p class="meta">Selección revisada el <time datetime="2026-12-13">13 de diciembre de 2026</time>. No cambia las reglas del piloto.</p>
+  <p class="meta">Noticias reales que afectan al piloto, revisadas el <time datetime="2026-12-18">18 de diciembre de 2026</time>. Cada una con fecha, fuente y enlace. No cambian las reglas del piloto: informan las invalidaciones.</p>
   <div class="news-filters">
     <div class="news-scopes" role="group" aria-label="Filtrar por alcance">
       <button type="button" aria-pressed="true" data-news-filter="all">Todas</button>
       <button type="button" aria-pressed="false" data-news-filter="portfolio">Mi cartera</button>
       <button type="button" aria-pressed="false" data-news-filter="general">Generales</button>
     </div>
-    <div class="news-topic"><label for="news-topic">Tema</label><select id="news-topic"><option value="all">Todos</option><option value="funds">Fondos</option><option value="rates">Tipos de interés</option><option value="inflation">Inflación</option><option value="energy">Energía y geopolítica</option></select></div>
+    <div class="news-topic"><label for="news-topic">Tema</label><select id="news-topic"><option value="all">Todos</option><option value="funds">Fondos e índices</option><option value="rates">Tipos de interés</option><option value="inflation">Inflación</option><option value="energy">Energía y geopolítica</option><option value="banks">Banca y dividendos</option></select></div>
   </div>
-  <p class="meta news-count" id="news-count" role="status">5 noticias</p>
-  <p class="meta">Los dos ejemplos del filtro «Mi cartera» son ficticios y no representan posiciones de nadie.</p>
+  <p class="meta news-count" id="news-count" role="status">9 noticias</p>
   <div id="news-list">
-    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
-      <summary><span class="news-mark">Mi cartera · Ejemplo ficticio</span><strong>Ejemplo A: un fondo absorbe a otro</strong></summary>
-      <p><b>Qué pasó:</b> En este escenario inventado, Fondo A absorbe a Fondo B.</p>
-      <p><b>Por qué importa:</b> Comprueba qué fondo continúa y confirma con la gestora los cambios y la fecha.</p>
-    </details>
-    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
-      <summary><span class="news-mark">Mi cartera · Ejemplo ficticio</span><strong>Ejemplo B: cambio de participaciones</strong></summary>
-      <p><b>Qué pasó:</b> En este escenario inventado, dos fondos pasan a ser uno.</p>
-      <p><b>Por qué importa:</b> Antes de concluir que ya ocurrió, contrasta la fecha y las condiciones.</p>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="rates">
+      <summary><span class="news-mark">Mi cartera · Tipos · <time datetime="2026-12-17">17 dic</time> · Capital.es (cita el comunicado del BCE)</span><strong>El BCE sube los tipos al 2,75 % y deja abierta su próxima decisión</strong></summary>
+      <p><b>Qué pasó:</b> El 17/12 el BCE subió 25 pb los tres tipos: depósito al 2,75 %, operaciones principales al 2,90 % y facilidad marginal al 3,15 %, con efecto desde el 23/12. Proyecciones de inflación del Eurosistema: 3,1 % en 2026 y 2027, sin compromiso previo con una senda concreta.</p>
+      <p><b>Por qué importa:</b> Es el catalizador del rebote del 17/12 y el marco de las tres posiciones: encarece la financiación y condiciona la valoración de banca, índices y ETFs europeos.</p>
+      <p><a class="text-link" href="https://capital.es/economia/el-bce-sube-los-tipos-al-2-75-y-deja-abierta-su-proxima-decision/243188" rel="noopener noreferrer" target="_blank">Ver la noticia en Capital.es</a></p>
     </details>
     <details class="news-card" data-news-scope="general" data-news-topic="rates">
-      <summary><span class="news-mark">Economía · Próxima cita · <time datetime="2026-12-17">17 dic</time></span><strong>El BCE se reúne para decidir sobre los tipos</strong></summary>
-      <p><b>Qué mirar:</b> El BCE tiene prevista su rueda de prensa el 17 de diciembre. La decisión aún no se ha publicado en la fecha de esta selección.</p>
-      <p><b>Por qué importa:</b> Los tipos influyen en el coste de los préstamos y en lo que rinden los depósitos. También afectan al precio de los bonos que ya están en circulación.</p>
-      <p><a class="text-link" href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" rel="noopener noreferrer" target="_blank">Ver calendario oficial del BCE</a></p>
+      <summary><span class="news-mark">Generales · Tipos · <time datetime="2026-12-17">17 dic</time> · Reuters</span><strong>Tercera subida del año: el mercado debate si habrá otra en febrero o marzo</strong></summary>
+      <p><b>Qué pasó:</b> Reuters confirma la subida de 25 pb hasta el 2,75 %, la tercera del año, con el euro en 1,0714 $ ese día y revisión al alza de la inflación subyacente prevista para 2027 (2,8 % desde 2,6 %) en comentarios recogidos.</p>
+      <p><b>Por qué importa:</b> No fue una subida aislada: si el BCE sigue subiendo, el rebote bancario y tecnológico del piloto tiene el viento en contra.</p>
+      <p><a class="text-link" href="https://www.reuters.com/markets/europe/view-ecb-raises-rates-third-time-this-year-2026-12-17/" rel="noopener noreferrer" target="_blank">Ver la noticia en Reuters</a></p>
     </details>
     <details class="news-card" data-news-scope="general" data-news-topic="inflation">
-      <summary><span class="news-mark">Economía · Dato provisional · <time datetime="2026-11-27">27 nov</time></span><strong>El INE adelantó un 4,1 % de inflación en noviembre</strong></summary>
-      <p><b>Qué significa:</b> Según el dato adelantado, la cesta de consumo costaba un 4,1 % más que un año antes. Es una estimación, no el dato definitivo ni una subida mensual.</p>
-      <p><b>Por qué importa:</b> Las cifras de rentabilidad no descuentan automáticamente lo que suben los precios. El IPC ayuda a distinguir lo que ganas en euros de lo que ganas en poder de compra.</p>
-      <p><a class="text-link" href="https://www.ine.es/dyngs/Prensa/es/adIPC1126.htm" rel="noopener noreferrer" target="_blank">Ver la nota del INE</a></p>
+      <summary><span class="news-mark">Generales · Inflación · <time datetime="2026-12-17">17 dic</time> · Finect, con datos de Eurostat</span><strong>La inflación de la eurozona se confirma en el 3,7 % en noviembre</strong></summary>
+      <p><b>Qué pasó:</b> Eurostat confirmó el 17/12 la inflación interanual de noviembre en el 3,7 %, frente al 4,0 % de octubre; la armonizada de España se moderó al 4,1 % desde el 4,9 %.</p>
+      <p><b>Por qué importa:</b> Sigue muy por encima del objetivo del 2 %: es el dato que acompañó la decisión del BCE y el que puede forzar más subidas.</p>
+      <p><a class="text-link" href="https://www.finect.com/usuario/davidcarmona/articulos/reunion-bce-diciembre-2026-tipos-de-interes" rel="noopener noreferrer" target="_blank">Ver la noticia en Finect</a></p>
     </details>
-    <details class="news-card" data-news-scope="general" data-news-topic="energy">
-      <summary><span class="news-mark">Energía y geopolítica · <time datetime="2026-12-11">11 dic</time></span><strong>El petróleo repunta en diciembre tras caer en noviembre</strong></summary>
-      <p><b>Qué pasó:</b> La Agencia Internacional de la Energía señala que el precio de referencia del crudo del mar del Norte bajó en noviembre y repuntó a comienzos de diciembre, cuando volvieron las interrupciones del suministro. No todos los indicadores del petróleo se movieron igual.</p>
-      <p><b>Por qué importa:</b> El crudo influye en el transporte, la energía y la inflación. Mirar qué precio mueve el titular ayuda a no confundir un repunte puntual con una tendencia.</p>
-      <p><a class="text-link" href="https://www.iea.org/reports/oil-market-report-december-2026" rel="noopener noreferrer" target="_blank">Ver el informe de la AIE</a></p>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
+      <summary><span class="news-mark">Mi cartera · Índices · <time datetime="2026-12-17">17 dic</time> · Pulso Económico, con cierre de Reuters</span><strong>El STOXX 600 rebota un 1,2 %: tecnología, energía y bancos lideran tras el BCE</strong></summary>
+      <p><b>Qué pasó:</b> El STOXX 600 cerró el 17/12 en 636,55 puntos (+1,2 %), cortando cinco sesiones a la baja. Tecnología +3,9 %, energía +2,9 % y bancos +2,1 %; inmobiliario y utilities, solo +0,4 %. Las centésimas varían según la hora de la foto (el proveedor oficial mostraba 635,97 a las 17:03).</p>
+      <p><b>Por qué importa:</b> Es exactamente el rebote que sostiene la tesis de EXV3: el liderazgo fue de tecnología, energía y bancos, los tres sectores del piloto.</p>
+      <p><a class="text-link" href="https://pulso-economico.com/blog/stoxx-600-rebote-tecnologia-energia-bce-17-diciembre-2026" rel="noopener noreferrer" target="_blank">Ver la noticia en Pulso Económico</a></p>
+    </details>
+    <details class="news-card" data-news-scope="general" data-news-topic="funds">
+      <summary><span class="news-mark">Generales · Índices · <time datetime="2026-12-17">17 dic</time> · Dinero a la vista</span><strong>El EURO STOXX 50 cierra el 17/12 con un +1,71 %</strong></summary>
+      <p><b>Qué pasó:</b> Europa subió más que España el día del BCE: EURO STOXX 50 +1,71 % frente al +1,04 % del IBEX 35 (18.838,20 puntos). En esa fuente consta la variación, no el nivel en puntos del índice.</p>
+      <p><b>Por qué importa:</b> EXW1, el benchmark principal del piloto, marcó +1,71 % en la apertura: es la vara con la que se mide el corte de hoy.</p>
+      <p><a class="text-link" href="https://dineroalavista.es/archivo/2026-12-17/" rel="noopener noreferrer" target="_blank">Ver la edición del 17/12 en Dinero a la vista</a></p>
+    </details>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="funds">
+      <summary><span class="news-mark">Mi cartera · Índices · <time datetime="2026-12-18">18 dic</time> · Reuters</span><strong>Hoy el IBEX no da continuidad al rebote: −0,18 % a media mañana y cuádruple hora bruja</strong></summary>
+      <p><b>Qué pasó:</b> A las 08:02 GMT de hoy 18/12 el IBEX 35 caía 33,70 puntos (−0,18 %) hasta 18.802,80, con un −1,26 % en la semana. Reuters advierte de que la cuádruple hora bruja «puede añadir un extra de volatilidad a la sesión».</p>
+      <p><b>Por qué importa:</b> La sesión de hoy decide el hito 1: si el rebote no continúa al cierre, la regla del hito vende lo que esté en pérdida neta de costes.</p>
+      <p><a class="text-link" href="https://www.reuters.com/es/economia/Z2T56VBOIZIDZOSKRD2UUWGBMQ-2026-12-18/" rel="noopener noreferrer" target="_blank">Ver la noticia en Reuters</a></p>
+    </details>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="banks">
+      <summary><span class="news-mark">Mi cartera · Banca y dividendos · Banco Sabadell (14 dic) y calendarios (17 dic)</span><strong>Dividendo de Sabadell: 0,07 € por acción, pago el 29/12 — confirmado por el banco</strong></summary>
+      <p><b>Qué pasó:</b> El banco confirmó el 14/12 que «abonará el próximo 29 de diciembre un dividendo a cuenta de 7 céntimos por acción». Los calendarios actualizados el 17/12 mantienen pago 0,07 € el 29/12 y fecha ex el 24/12, pero la OCU marca esa fecha ex como «pendiente de corroboración oficial»: la fecha ex queda <b>no verificada oficialmente</b> en esta revisión.</p>
+      <p><b>Por qué importa:</b> Es el catalizador de la posición: según los calendarios, hay que tener las acciones al cierre del 23/12 para cobrar 5,25 € brutos simulados (75 × 0,07 €). Si la fecha ex cambiara, la tesis se revisa.</p>
+      <p><a class="text-link" href="https://comunicacion.grupbancsabadell.com/sala-de-prensa/banco-sabadell-reafirma-su-potencial-de-revalorizacion-bursatil-y-destaca-una-rentabilidad-para-el-accionista-del-6/" rel="noopener noreferrer" target="_blank">Ver la comunicación del Banco Sabadell</a> · <a class="text-link" href="https://proximosdividendos.info/dividendo-banco-sabadell/" rel="noopener noreferrer" target="_blank">Calendario de dividendos</a></p>
+    </details>
+    <details class="news-card watch" data-news-scope="portfolio" data-news-topic="energy">
+      <summary><span class="news-mark">Mi cartera · Energía · <time datetime="2026-12-18">18 dic</time> · GVC Institute (cierre del 17/12)</span><strong>El Brent cierra el 17/12 en 89,66 $ (+4,04 %) por los ataques a petroleros</strong></summary>
+      <p><b>Qué pasó:</b> «El petróleo Brent cerró en 89,66 dólares, tras subir un 4,04 % por nuevos ataques a petroleros en Oriente Medio». Las instantáneas del 17/12 varían según hora y contrato: el registro del piloto anotó 87,42 $ (futuro feb-2027, 17:39) y otra crónica del día, 89 $ intradía. Los inventarios de EE. UU. registraron su primer descenso semanal en seis semanas.</p>
+      <p><b>Por qué importa:</b> Un Brent en 89–90 $ sostiene la tesis de Repsol; su invalidación sigue siendo Brent de vuelta bajo ~85 $ o desescalada en Ormuz.</p>
+      <p><a class="text-link" href="https://gvcinstitute.com/bolsas-europeas-recuperan-terreno-2026-12-18" rel="noopener noreferrer" target="_blank">Ver la noticia en GVC Institute</a></p>
+    </details>
+    <details class="news-card" data-news-scope="general" data-news-topic="funds">
+      <summary><span class="news-mark">Generales · Índices · <time datetime="2026-12-18">18 dic</time> · Rankia, con el Aviso 17/2026 de BME</span><strong>Cambio de composición del IBEX al cierre de hoy: entra Técnicas Reunidas, sale Acciona Energía</strong></summary>
+      <p><b>Qué pasó:</b> El ajuste se hace al cierre de hoy 18/12 y es efectivo desde el lunes 21/12: entra Técnicas Reunidas, sale Acciona Energía y Naturgy pasa del 60 % al 80 % de ponderación.</p>
+      <p><b>Por qué importa:</b> Los fondos e índices que replican el IBEX compran y venden al cierre de hoy, un flujo más en la sesión del hito 1. Y confirma el descarte de Acciona Energía en la apertura del piloto.</p>
+      <p><a class="text-link" href="https://www.rankia.com/blog/bolsa-al-dia/7589098-tecnicas-reunidas-vuelve-ibex-35-que-cambia-18-diciembre-supone-para-fondo-indexado" rel="noopener noreferrer" target="_blank">Ver la noticia en Rankia</a></p>
     </details>
   </div>
   <p class="notice" id="news-empty" hidden>No hay noticias con esos filtros.</p>
@@ -97,6 +196,16 @@
     <p class="market-takeaway"><strong>Qué saco de esto:</strong> un día flojo no define una tendencia, y que un mercado baje no lo convierte en una oportunidad de compra.</p>
     <details class="market-help"><summary>Fuentes de la lectura</summary><p><a class="text-link" href="https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-sostiene-19000-puntos-pese-ceder-013-20261214180200.html" target="_blank" rel="noopener noreferrer">Europa Press · cierre europeo</a><br><a class="text-link" href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html" target="_blank" rel="noopener noreferrer">BCE · calendario oficial</a></p></details>
   </article>
+  <h2 class="section-title">Posiciones y referencias · últimos precios</h2>
+  <p class="meta">Último cierre completo: 17/12/2026. Debajo, el último precio intradía visto hoy 18/12 con su hora: <strong>no es un cierre</strong> y no se usa para valorar el corte, que se hace a las 18:00.</p>
+  <div class="table-scroll"><table class="ops-table"><thead><tr><th>Instrumento</th><th>Cierre 17/12</th><th>Var.</th><th>Último intradía 18/12</th><th>Fuente</th></tr></thead><tbody>
+    <tr><td><strong>Banco Sabadell</strong> (SAB · BME) · posición</td><td>3,305 €</td><td>+1,07 %</td><td>3,328 € · 10:25 CET</td><td><a class="text-link" href="https://nuevo.pcbolsa.com/historico/Banco-Sabadell" target="_blank" rel="noopener noreferrer">PcBolsa</a> · <a class="text-link" href="https://stockanalysis.com/quote/bme/SAB/" target="_blank" rel="noopener noreferrer">StockAnalysis</a></td></tr>
+    <tr><td><strong>Repsol</strong> (REP · BME) · posición</td><td>26,82 €</td><td>+2,72 %</td><td>26,90 € · 09:20:53 CET</td><td><a class="text-link" href="https://pcbolsa.com/Noticia/14912/El-IBEX-35-cierra-con-un-104-en-188382-puntos-con-Merlin-Properties-al-frente" target="_blank" rel="noopener noreferrer">PcBolsa</a></td></tr>
+    <tr><td><strong>EXV3</strong> (STOXX Europe 600 Technology · Xetra) · posición</td><td>92,02 €</td><td>+3,74 %</td><td>91,67 € · 09:21 CET</td><td><a class="text-link" href="https://stockanalysis.com/quote/etr/EXV3/history/" target="_blank" rel="noopener noreferrer">StockAnalysis</a></td></tr>
+    <tr><td><strong>EXW1</strong> (EURO STOXX 50 · Xetra) · benchmark</td><td>61,18 €</td><td>+1,71 %</td><td>61,37 € · 10:24 CET</td><td><a class="text-link" href="https://stockanalysis.com/quote/etr/EXW1/history/" target="_blank" rel="noopener noreferrer">StockAnalysis</a></td></tr>
+    <tr><td><strong>IBEX 35</strong> · benchmark</td><td>18.838,2</td><td>+1,04 %</td><td>18.802,8 · 09:02 CET (08:02 GMT, Reuters)</td><td><a class="text-link" href="https://pcbolsa.com/Noticia/14912/El-IBEX-35-cierra-con-un-104-en-188382-puntos-con-Merlin-Properties-al-frente" target="_blank" rel="noopener noreferrer">PcBolsa</a> · <a class="text-link" href="https://www.reuters.com/es/economia/Z2T56VBOIZIDZOSKRD2UUWGBMQ-2026-12-18/" target="_blank" rel="noopener noreferrer">Reuters</a></td></tr>
+  </tbody></table></div>
+  <p class="meta">Precios de entrada del piloto: Sabadell 3,31 € · EXV3 92,02 € · Repsol 26,82 € (cierre 17/12). El cierre de Sabadell verificado es 3,305 €; la entrada quedó registrada a 3,31 €, el redondeo de la fuente original.</p>
   <article class="card market-chart-card" aria-labelledby="market-chart-title">
     <p class="meta market-selector-label">Elige una región para ver el recorrido de un mes.</p><div class="market-regions" role="group" aria-label="Elegir mercado">
       <button type="button" data-market="es" aria-pressed="true">España</button><button type="button" data-market="eu" aria-pressed="false">Zona euro</button><button type="button" data-market="us" aria-pressed="false">EE. UU.</button>
